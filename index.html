@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAKE A RISK</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Courier New", Courier, monospace;
+        color: #f8f8f2;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        background-image: url("bg.png");
+        background-size: 100% auto;
+        background-repeat: repeat;
+        background-position: center;
+        filter: blur(9px);
+        transform: scale(0.95);
+        animation: loop-pan 50s linear infinite;
+        z-index: -2;
+      }
+
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+      }
+
+      @keyframes loop-pan {
+        0% {
+          background-position: 0% 0%;
+        }
+        50% {
+          background-position: 100% 100%;
+        }
+        100% {
+          background-position: 0% 0%;
+        }
+      }
+
+      main {
+        border: 2px solid #f8f8f2;
+        padding: 2.5rem;
+        max-width: 640px;
+        width: 100%;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        margin-bottom: 1.5rem;
+      }
+
+      p {
+        margin-top: 0;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.2em;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+
+      .socials a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button,
+      .socials a {
+        border: 2px solid #f8f8f2;
+        background: transparent;
+        color: inherit;
+        padding: 0.65rem 1.8rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      button:hover,
+      .socials a:hover {
+        background: #f8f8f2;
+        color: #000;
+      }
+
+
+      .ca-box {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .ca-input {
+        flex: 1;
+        min-width: 240px;
+        border: 2px solid #f8f8f2;
+        background: rgba(0, 0, 0, 0.8);
+        color: inherit;
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        text-transform: none;
+        letter-spacing: 0.05em;
+      }
+
+      @media (max-width: 480px) {
+        main {
+          padding: 1.5rem;
+        }
+
+        .ca-input {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main>
+      <h1>TAKE A RISK</h1>
+      <p>NO ONE EVER WON PLAYING IT SAFE</p>
+      <div class="socials">
+        <a
+          href="https://x.com/i/communities/1989275714332287098/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >TWITTER</a
+        >
+        <a
+          class="dex"
+          href="https://dexscreener.com/solana/7brqjnf5vrn2rfaxx6dtioykgmglp9hlhebux4zfc5gp"
+          target="_blank"
+          rel="noopener noreferrer"
+          >DEX</a
+        >
+        <a
+          href="https://www.youtube.com/watch?v=zpqfHKXb4y4&t=7s"
+          target="_blank"
+          rel="noopener noreferrer"
+          >YOUTUBE</a
+        >
+      </div>
+      <div class="ca-box">
+        <input
+          class="ca-input"
+          id="ca"
+          value="BXQMUsyEMxE7zaeUD91ZPNw5ovuV8poLbZZi34gA1s8w"
+          readonly
+        />
+        <button id="copy">COPY CA</button>
+      </div>
+    </main>
+    <script>
+      const copyButton = document.getElementById("copy");
+      const caInput = document.getElementById("ca");
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(caInput.value);
+          copyButton.textContent = "COPIED";
+          setTimeout(() => (copyButton.textContent = "COPY CA"), 1500);
+        } catch (err) {
+          copyButton.textContent = "FAILED";
+          setTimeout(() => (copyButton.textContent = "COPY CA"), 1500);
+        }
+      });
+    </script>
+  </body>
+</html>
+
